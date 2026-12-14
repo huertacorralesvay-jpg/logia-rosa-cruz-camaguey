@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orden Rosa Cruz de Camagüey</title>
+<meta name="description" content="Portal informativo de la Orden Rosa Cruz de Camagüey. Conoce sus espacios de estudio, membresías y formas de apoyar sus actividades.">
+<meta name="theme-color" content="#1B1A33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F3F5; --surface:#FFFFFF; --ink:#1B1A33; --muted:#5B5873;
+  --rose:#A62A55; --gold:#8F6D1C; --line:#E2D8E0; --on-rose:#FFFFFF;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15142B; --surface:#1E1D3A; --ink:#EEE9F1; --muted:#B6B1C8;
+    --rose:#E0668C; --gold:#D7B35A; --line:#34325A; --on-rose:#15142B;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15142B; --surface:#1E1D3A; --ink:#EEE9F1; --muted:#B6B1C8;
+  --rose:#E0668C; --gold:#D7B35A; --line:#34325A; --on-rose:#15142B;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans)}
+a{color:var(--rose)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+header.top b{font:700 1.35rem/1 var(--serif);letter-spacing:.01em}
+nav{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.95rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--rose)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem;align-items:center;padding:4rem 0 3.5rem}
+h1{font:700 clamp(2.4rem,6vw,4.2rem)/1.04 var(--serif);margin:0 0 1.2rem;letter-spacing:-.005em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:34rem;margin:0 0 1.8rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--rose)}
+.btn.main{background:var(--rose);color:var(--on-rose)}
+.btn.alt{color:var(--rose);margin-left:.6rem}
+.emblem{width:100%;max-width:340px;justify-self:center;color:var(--gold)}
+.emblem .petal{fill:none;stroke:var(--rose)}
+.emblem .cross{stroke:var(--gold)}
+@media (prefers-reduced-motion:no-preference){
+  .emblem{animation:rise 1.2s ease-out both}
+  @keyframes rise{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.7rem,4vw,2.4rem)/1.15 var(--serif);margin:0 0 .6rem}
+.sub{color:var(--muted);max-width:40rem;margin:0 0 1.8rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.3rem}
+.box h3{font:700 1.3rem/1.2 var(--serif);margin:0 0 .4rem}
+.box p{margin:0;color:var(--muted);font-size:.98rem}
+.tag{display:inline-block;font-size:.8rem;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:.1rem .6rem;margin-top:.8rem}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-bottom:1.6rem}
+.price{font:700 2rem/1 var(--serif);margin:.4rem 0}
+.pay{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.3rem}
+.tabs{display:flex;gap:.5rem;margin-bottom:1rem}
+.tabs button{font:600 .95rem var(--sans);padding:.55rem 1rem;border-radius:6px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:var(--rose);color:var(--rose)}
+.pane[hidden]{display:none}
+.pane ol{margin:.4rem 0 0;padding-left:1.2rem}
+code{background:var(--bg);border:1px dashed var(--gold);padding:.1rem .4rem;border-radius:4px;font-size:.92rem;word-break:break-all}
+.note{border-left:4px solid var(--gold);padding:.6rem 1rem;background:var(--surface);color:var(--muted);font-size:.95rem;margin-top:1.4rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.92rem}
+header.top{flex-wrap:wrap}
+.btn,button{min-height:44px}
+.btn:hover{filter:brightness(.96)}
+.plan-card{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}.plan-card .choose-plan{margin-top:auto}.choose-plan[aria-pressed="true"]{background:var(--rose);color:var(--on-rose)}
+.copy-btn{border:1px solid var(--rose);border-radius:6px;background:transparent;color:var(--rose);padding:.55rem .8rem;font:600 .9rem var(--sans);cursor:pointer}
+.status{min-height:1.5em;color:var(--muted);font-size:.9rem}
+@media(max-width:600px){.wrap{padding:0 1rem}nav{gap:.65rem;font-size:.88rem}.btn.alt{margin:.65rem 0 0}.hero{gap:1rem}.tabs{flex-wrap:wrap}}
+button.btn{font:600 1rem var(--sans);cursor:pointer}
+.btn.don{padding:.5rem 1.1rem;font-size:.92rem}
+.tabs button[aria-pressed="true"]{border-color:var(--rose);color:var(--rose)}
+.give{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:stretch}
+.give-form,.give-out{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem}
+.give-form label{display:block;font-weight:600;margin-bottom:.4rem}
+.give-form input{width:100%;font:600 1.5rem var(--serif);padding:.7rem .9rem;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:1.1rem}
+.give-form input:focus{border-color:var(--rose);outline:none}
+.give-form .btn{width:100%;text-align:center}
+.err{color:var(--rose);font-weight:600;margin:.8rem 0 0}
+.give-out{border-top:4px solid var(--gold)}
+.give-out .empty{color:var(--muted);margin:0}
+.give-out h3{font:700 1.4rem/1.2 var(--serif);margin:0 0 .6rem}
+.give-out p{margin:0 0 .8rem}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:2.5rem}.emblem{max-width:220px;order:-1}.give{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <b>Orden Rosa Cruz de Camagüey</b>
+    <nav aria-label="Principal">
+      <a href="#biblioteca">Biblioteca</a>
+      <a href="#debates">Debates</a>
+      <a href="#membresia">Membresía</a>
+      <a href="#donaciones">Donaciones</a>
+      <a href="#privacidad">Privacidad</a>
+    </nav>
+    <a class="btn main don" href="#donaciones">Donar</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Un lugar para estudiar, leer y debatir juntos.</h1>
+      <p class="lead">Un espacio de información, estudio y encuentro para quienes desean conocer y apoyar las actividades de la Orden Rosa Cruz de Camagüey.</p>
+      <a class="btn main" href="#membresia">Ver planes de membresía</a>
+      <a class="btn alt" href="#biblioteca">Explorar la biblioteca</a>
+    </div>
+    <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="Rosa sobre una cruz">
+      <line class="cross" x1="100" y1="8" x2="100" y2="192" stroke-width="5" stroke-linecap="round"/>
+      <line class="cross" x1="38" y1="84" x2="162" y2="84" stroke-width="5" stroke-linecap="round"/>
+      <g class="petal" stroke-width="2.5">
+        <circle cx="100" cy="84" r="46"/>
+        <circle cx="100" cy="84" r="32"/>
+        <circle cx="100" cy="84" r="18"/>
+        <circle cx="100" cy="84" r="6" fill="currentColor" stroke="none"/>
+      </g>
+    </svg>
+  </div>
+
+  <section id="biblioteca">
+    <h2>Biblioteca digital</h2>
+    <p class="sub">Sección destinada a reunir textos y materiales de estudio. Solicita información al administrador sobre los materiales disponibles y las condiciones de acceso.</p>
+    <div class="cols">
+      <div class="box"><h3>Monografías</h3><p>Lecturas guiadas para estudio personal.</p><span class="tag">Materiales en preparación</span></div>
+      <div class="box"><h3>Documentos históricos</h3><p>Material de archivo y referencias.</p><span class="tag">Materiales en preparación</span></div>
+      <div class="box"><h3>Conferencias y audio</h3><p>Grabaciones de sesiones y charlas.</p><span class="tag">Materiales en preparación</span></div>
+    </div>
+  </section>
+
+  <section id="debates">
+    <h2>Espacio de intercambio</h2>
+    <p class="sub">Estos temas servirán de guía para encuentros y conversaciones entre miembros. El foro interactivo requiere una plataforma independiente y todavía no está habilitado.</p>
+    <div class="cols">
+      <div class="box"><h3>Estudio y lectura</h3><p>Comentarios sobre los textos de la biblioteca.</p></div>
+      <div class="box"><h3>Preguntas abiertas</h3><p>Dudas y reflexiones para resolver en comunidad.</p></div>
+      <div class="box"><h3>Anuncios del administrador</h3><p>Información y comunicados oficiales de la Orden.</p></div>
+    </div>
+  </section>
+
+  <section id="membresia">
+    <h2>Membresía por suscripción</h2>
+    <p class="sub">Elige una modalidad. La administración comprobará el pago y confirmará manualmente la activación de la membresía.</p>
+    <p class="note" id="selected-plan" aria-live="polite">Plan seleccionado: Mensual — 500 CUP.</p>
+    <div class="plans">
+      <div class="box plan-card"><h3>Mensual</h3><div class="price">500 CUP</div><p>Suscripción por 30 días.</p><button class="copy-btn choose-plan" type="button" data-plan="monthly">Seleccionar plan mensual</button></div>
+      <div class="box plan-card"><h3>Anual</h3><div class="price">2 500 CUP</div><p>Suscripción por 12 meses.</p><button class="copy-btn choose-plan" type="button" data-plan="annual">Seleccionar plan anual</button></div>
+    </div>
+    <div class="pay">
+      <div class="tabs" role="tablist" aria-label="Método de pago">
+        <button role="tab" id="t-btc" aria-selected="true" aria-controls="p-btc">Bitcoin</button>
+        <button role="tab" id="t-tm" aria-selected="false" aria-controls="p-tm">Transfermóvil</button>
+      </div>
+      <div class="pane" id="p-btc" role="tabpanel" aria-labelledby="t-btc">
+        <ol>
+          <li>Importe de la membresía seleccionada: <strong class="subscription-amount">500 CUP</strong>.</li>
+          <li>Calcula por tu cuenta el equivalente en BTC al tipo de cambio acordado para el momento del pago. No envíes CUP como si fueran BTC.</li>
+          <li>Envía el BTC a esta dirección: <code id="subscription-btc-address">bc1qdpavjazywtvtfetgxaeqcmf7efmrgltdp3wx80</code> <button class="copy-btn" type="button" data-copy="subscription-btc-address">Copiar dirección Bitcoin</button></li>
+          <li>Envía el identificador de la transacción y el plan elegido por correo a <a id="btc-payment-email" href="mailto:huertacorralesvay@gmail.com">huertacorralesvay@gmail.com</a>.</li>
+        </ol>
+      </div>
+      <div class="pane" id="p-tm" role="tabpanel" aria-labelledby="t-tm" hidden>
+        <ol>
+          <li>Importe de la membresía seleccionada: <strong class="subscription-amount">500 CUP</strong>.</li>
+          <li>Transfiere ese importe a la tarjeta <code id="subscription-tm-card">9205 1299 7364 6350</code> con Transfermóvil, o al monedero Mi Transfer <code id="subscription-mi-transfer">+53 5884 7470</code>.</li>
+          <li>Anota el número de transacción y envía el número de operación junto con el plan elegido a <a id="tm-payment-email" href="mailto:huertacorralesvay@gmail.com">huertacorralesvay@gmail.com</a>.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">Importante: esta página no procesa pagos ni activa membresías automáticamente. La administración debe comprobar cada operación y confirmar el acceso. Antes de transferir, verifica los datos de pago con la Orden.</p>
+  </section>
+
+  <section id="privacidad">
+    <h2>Privacidad de los miembros</h2>
+    <p class="sub">Esta página es informativa y no contiene cuentas de usuario, foro privado ni registro de pagos. No introduzcas contraseñas ni datos bancarios aquí. Cualquier futura área privada deberá implementarse con un servicio seguro de autenticación y almacenamiento.</p>
+  </section>
+
+  <section id="donaciones">
+    <h2>Apoya a la Orden</h2>
+    <p class="sub">Tu donación sostiene la biblioteca, los debates y el mantenimiento de esta página. Es voluntaria y no necesitas ser miembro.</p>
+    <div class="give">
+      <div class="give-form">
+        <label for="don-amt">Monto que deseas donar</label>
+        <input id="don-amt" type="number" min="1" step="any" inputmode="decimal" placeholder="0" aria-describedby="don-help">
+        <p id="don-help" class="status">Introduce el importe que deseas donar en CUP. Para Bitcoin, consulta previamente la conversión.</p>
+        <div class="tabs dtabs" role="group" aria-label="Método de donación">
+          <button type="button" data-m="btc" aria-pressed="true">Bitcoin</button>
+          <button type="button" data-m="tm" aria-pressed="false">Transfermóvil</button>
+        </div>
+        <button type="button" class="btn main" id="don-go">Donar ahora</button>
+        <p id="don-err" class="err" role="alert" hidden></p>
+      </div>
+      <div class="give-out" aria-live="polite">
+        <p class="empty" id="don-empty">Escribe un monto y elige un método. Aquí verás los datos para completar tu donación.</p>
+        <div id="d-btc" hidden>
+          <h3>Dona con Bitcoin</h3>
+          <p>Importe indicado: <strong class="amt"></strong> CUP. Consulta y calcula el equivalente en BTC antes de enviar; esta página no realiza conversiones automáticas.</p>
+          <p><code id="btc-address">bc1qdpavjazywtvtfetgxaeqcmf7efmrgltdp3wx80</code></p><button class="copy-btn" type="button" data-copy="btc-address">Copiar dirección Bitcoin</button>
+          <p>Gracias por apoyar a la Orden.</p>
+        </div>
+        <div id="d-tm" hidden>
+          <h3>Dona con Transfermóvil</h3>
+          <p>Transfiere <strong class="amt"></strong> CUP a la tarjeta:</p>
+          <p><code id="tm-card">9205 1299 7364 6350</code></p><button class="copy-btn" type="button" data-copy="tm-card">Copiar tarjeta</button>
+          <p>O al monedero Mi Transfer: <code id="mi-transfer">+53 5884 7470</code></p><button class="copy-btn" type="button" data-copy="mi-transfer">Copiar número Mi Transfer</button>
+          <p>Envía el número de transacción a <a href="mailto:huertacorralesvay@gmail.com">huertacorralesvay@gmail.com</a> para que la administración pueda registrar la donación.</p>
+        </div>
+      </div>
+    </div>
+    <p class="note">Antes de publicar, la administración debe verificar personalmente la dirección Bitcoin, la tarjeta, el número Mi Transfer y el correo de contacto. No se realizan conversiones automáticas ni se confirma una donación desde esta página.</p>
+  </section>
+
+  <footer>
+    Orden Rosa Cruz de Camagüey · Contacto: <a href="mailto:huertacorralesvay@gmail.com">huertacorralesvay@gmail.com</a>
+  </footer>
+</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.pay .tabs button[role="tab"]');
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.forEach(function(x){
+        var on=x===b;
+        x.setAttribute('aria-selected',on?'true':'false');
+        var panel=document.getElementById(x.getAttribute('aria-controls'));
+        if(panel) panel.hidden=!on;
+      });
+    });
+  });
+  var plan='monthly';
+  var planAmounts={monthly:'500',annual:'2500'};
+  var planNames={monthly:'Mensual',annual:'Anual'};
+  var planDisplay={monthly:'500 CUP',annual:'2 500 CUP'};
+  var planStatus=document.getElementById('selected-plan');
+  function updatePlan(){
+    document.querySelectorAll('.subscription-amount').forEach(function(el){el.textContent=planDisplay[plan];});
+    planStatus.textContent='Plan seleccionado: '+planNames[plan]+' — '+planDisplay[plan]+'.';
+    var subject=encodeURIComponent('Confirmación de pago de membresía — Orden Rosa Cruz de Camagüey');
+    var body=encodeURIComponent('Hola. He realizado el pago de la membresía '+planNames[plan]+' por '+planDisplay[plan]+'.\n\nNombre del miembro:\nNúmero/ID de transacción:\nFecha del pago:\n');
+    var mail='mailto:huertacorralesvay@gmail.com?subject='+subject+'&body='+body;
+    document.getElementById('btc-payment-email').href=mail;
+    document.getElementById('tm-payment-email').href=mail;
+    document.querySelectorAll('.choose-plan').forEach(function(b){
+      var selected=b.getAttribute('data-plan')===plan;
+      b.setAttribute('aria-pressed',selected?'true':'false');
+      b.textContent=selected?'Plan seleccionado':'Seleccionar plan '+(b.getAttribute('data-plan')==='monthly'?'mensual':'anual');
+    });
+  }
+  document.querySelectorAll('.choose-plan').forEach(function(b){
+    b.addEventListener('click',function(){plan=b.getAttribute('data-plan');updatePlan();});
+  });
+  updatePlan();
+  var method='btc';
+  var dt=document.querySelectorAll('.dtabs button');
+  var amt=document.getElementById('don-amt');
+  var err=document.getElementById('don-err');
+  var empty=document.getElementById('don-empty');
+  var panes={btc:document.getElementById('d-btc'),tm:document.getElementById('d-tm')};
+  function hideAll(){panes.btc.hidden=true;panes.tm.hidden=true;}
+  dt.forEach(function(b){
+    b.addEventListener('click',function(){
+      method=b.getAttribute('data-m');
+      dt.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      hideAll();empty.hidden=false;err.hidden=true;
+    });
+  });
+  document.getElementById('don-go').addEventListener('click',function(){
+    var v=Number(amt.value);
+    if(!(v>0)){err.textContent='Escribe un monto mayor que cero.';err.hidden=false;amt.focus();return;}
+    err.hidden=true;hideAll();empty.hidden=true;
+    var p=panes[method];
+    p.querySelector('.amt').textContent=String(v);
+    p.hidden=false;
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.getAttribute('data-copy'));
+      var value=el ? el.textContent.trim() : '';
+      if(!value)return;
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(value).then(function(){b.textContent='Copiado';}).catch(function(){b.textContent='Mantén pulsado el dato para copiarlo';});
+      }else{b.textContent='Mantén pulsado el dato para copiarlo';}
+    });
+  });
+})();
+</script>
+</body>
+</html>
